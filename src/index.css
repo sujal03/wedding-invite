@@ -8,16 +8,23 @@
 
 html {
   -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
 }
 
 body {
   @apply bg-ivory font-body text-wine-deep antialiased;
   overflow-x: hidden;
   min-height: 100dvh;
+  touch-action: manipulation;
+  background-image: radial-gradient(1200px 500px at 50% -100px, rgba(249, 232, 228, 0.9), transparent 70%);
 }
 
 section {
   min-height: 100dvh;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.35);
 }
 
 .gold-text {
@@ -65,6 +72,22 @@ section {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.14) translate(-1.5%, 1.5%);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+.kenburns {
+  animation: kenburns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -86,7 +109,14 @@ section {
   50% { transform: rotate(2.5deg); }
 }
 
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+@layer components {
+  .btn-primary {
+    @apply flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-wine px-6 py-3 font-body text-[11px] font-semibold uppercase tracking-widest2 text-ivory shadow-card transition-transform duration-150 active:scale-95;
+  }
+  .btn-secondary {
+    @apply flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-wine/30 bg-white/80 px-6 py-3 font-body text-[11px] font-semibold uppercase tracking-widest2 text-wine transition-transform duration-150 active:scale-95;
+  }
+  .card-frame {
+    @apply rounded-2xl border border-gold/40 bg-white/85 shadow-card;
+  }
 }

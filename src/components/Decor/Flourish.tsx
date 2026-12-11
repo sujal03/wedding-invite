@@ -63,7 +63,7 @@ export function CornerRoses() {
   );
 }
 
-const STRING_COUNT = 5;
+const STRING_COUNT = 7;
 
 /** Hanging marigold garland strings along the top edge that swing on scroll velocity. */
 export function Garland() {
@@ -81,7 +81,7 @@ export function Garland() {
       strings.forEach((s, i) => {
         gsap.set(s, { transformOrigin: 'top center' });
         gsap.to(s, {
-          rotate: 3,
+          rotate: 2.5,
           duration: 2.2 + i * 0.3,
           repeat: -1,
           yoyo: true,
@@ -90,22 +90,15 @@ export function Garland() {
       });
 
       let lastY = window.scrollY;
-      let raf = 0;
       const onScroll = () => {
         const y = window.scrollY;
         const v = Math.min(Math.abs(y - lastY) / 30, 1.6);
         lastY = y;
         strings.forEach((s, i) => {
-          gsap.to(s, { rotate: (i % 2 ? -1 : 1) * (3 + v * 9), duration: 0.4, overwrite: 'auto', onComplete: () => gsap.to(s, { rotate: 0, duration: 1.2, ease: 'elastic.out(1,0.5)' }) });
+          gsap.to(s, { rotate: (i % 2 ? -1 : 1) * (2.5 + v * 7), duration: 0.4, overwrite: 'auto', onComplete: () => gsap.to(s, { rotate: 0, duration: 1.2, ease: 'elastic.out(1,0.5)' }) });
         });
       };
-      const tick = () => {
-        window.removeEventListener('scroll', onScroll);
-        window.addEventListener('scroll', onScroll, { passive: true });
-      };
-      tick();
-      raf = 0;
-      void raf;
+      window.addEventListener('scroll', onScroll, { passive: true });
       cleanups.push(() => window.removeEventListener('scroll', onScroll));
     });
 
@@ -116,12 +109,16 @@ export function Garland() {
   }, []);
 
   return (
-    <div ref={wrap} className="pointer-events-none fixed inset-x-0 top-0 z-[4] flex justify-around" aria-hidden>
+    <div
+      ref={wrap}
+      className="pointer-events-none fixed inset-x-0 top-0 z-[4] flex justify-around opacity-80"
+      aria-hidden
+    >
       {Array.from({ length: STRING_COUNT }).map((_, i) => (
-        <div key={i} className="flex flex-col items-center" style={{ width: 40 }}>
+        <div key={i} className={`flex-col items-center ${i < 2 || i > 4 ? 'hidden md:flex' : 'flex'}`} style={{ width: 40 }}>
           <div className="h-0 w-0 border-x-[3px] border-t-[6px] border-x-transparent border-t-gold" />
-          <div className="h-6 w-px bg-gold/70 md:h-10" style={{ height: 18 + (i % 3) * 12 }} />
-          <Marigold className={`h-6 w-6 ${i % 2 ? 'text-gold-dark' : 'text-wine'}`} />
+          <div className="w-px bg-gold/60" style={{ height: 14 + (i % 3) * 10 }} />
+          <Marigold className={`h-5 w-5 md:h-6 md:w-6 ${i % 2 ? 'text-gold-dark' : 'text-wine'}`} />
         </div>
       ))}
     </div>

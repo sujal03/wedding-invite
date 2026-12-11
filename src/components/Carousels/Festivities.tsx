@@ -1,5 +1,6 @@
 import { Coverflow } from './Coverflow';
 import { FunctionIcon } from '../Decor/Emblems';
+import { SectionHeading } from '../Decor/SectionHeading';
 import { functions } from '../../data/wedding';
 import type { WeddingFunction } from '../../data/wedding';
 
@@ -28,16 +29,13 @@ function SceneBackground({ fn }: { fn: WeddingFunction }) {
 /** Wedding Festivities — 3D coverflow carousel, one card per function. */
 export function Festivities() {
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden py-16">
-      <h2 className="text-center font-display text-3xl text-wine">Wedding Festivities</h2>
-      <p className="mt-2 text-center font-body text-xs uppercase tracking-widest2 text-wine/60">
-        Swipe through the celebrations
-      </p>
+    <section className="relative flex flex-col justify-center overflow-hidden bg-gradient-to-b from-transparent via-blush/40 to-transparent py-16">
+      <SectionHeading kicker="The Celebrations" title="Wedding Festivities" subtitle="Swipe through the celebrations" />
 
       <div className="mt-8">
         <Coverflow
           items={functions}
-          cardWidth={260}
+          maxCardWidth={280}
           renderItem={(fn, _i, isActive) => (
             <article
               className={`relative h-[400px] overflow-hidden rounded-xl border border-gold/50 bg-white shadow-card ${
@@ -46,11 +44,12 @@ export function Festivities() {
               style={{ willChange: 'transform' }}
             >
               <SceneBackground fn={fn} />
-              <div className="relative flex h-full flex-col items-center justify-end gap-2 p-5 text-center">
+              <div className="pointer-events-none absolute inset-1.5 rounded-[10px] border border-gold/30" aria-hidden />
+              <div className="relative flex h-full flex-col items-center justify-end gap-1.5 p-5 text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-white/80">
                   <FunctionIcon name={fn.name} className="h-8 w-8 text-wine" />
                 </div>
-                <h3 className="font-display text-2xl text-wine">{fn.name}</h3>
+                <h3 className="font-display text-[clamp(1.3rem,6vw,1.6rem)] text-wine">{fn.name}</h3>
                 <p className="font-body text-sm font-medium text-wine/80">{fn.dayDate}</p>
                 <p className="font-body text-sm text-wine/70">{fn.time}</p>
                 <p className="font-body text-xs text-wine/60">{fn.place}</p>

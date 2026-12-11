@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { wedding } from '../data/wedding';
 import { Rings } from './Decor/Emblems';
+import { SectionHeading } from './Decor/SectionHeading';
 import { useInView } from '../lib/hooks';
 
 /** Grand Reception — deep wine card with gold lettering, drifting sparkle
@@ -84,14 +85,15 @@ export function Reception() {
   }, [inView]);
 
   return (
-    <section ref={ref} className="relative flex items-center justify-center overflow-hidden px-6 py-20">
-      <div className="relative w-full max-w-sm overflow-hidden rounded-2xl bg-gradient-to-b from-wine to-wine-deep p-8 text-center shadow-book">
+    <section ref={ref} className="relative flex flex-col items-center justify-center overflow-hidden px-6 py-20">
+      <SectionHeading kicker="Celebrate With Us" title="Grand Reception" subtitle="An evening of dinner, dance & joy" />
+      <div className="relative mt-8 w-full max-w-sm overflow-hidden rounded-2xl bg-gradient-to-b from-wine to-wine-deep p-8 text-center shadow-book">
         <canvas ref={canvas} className="pointer-events-none absolute inset-0" aria-hidden />
         <CornerFlower side="left" />
         <CornerFlower side="right" />
 
         <Rings className="mx-auto h-12 w-12 text-gold" />
-        <h2 className="gold-text mt-4 font-display text-3xl">Grand Reception</h2>
+        <p className="gold-text mt-4 font-display text-xl italic">Dinner · Dance · Celebration</p>
         <p className="mt-3 font-body text-sm leading-relaxed text-ivory/85">{wedding.date}</p>
         <p className="mt-1 font-body text-sm text-ivory/70">{wedding.muhurat}</p>
         <p className="mt-4 font-body text-xs leading-relaxed text-ivory/60">{wedding.venue.name}</p>

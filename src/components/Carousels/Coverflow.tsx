@@ -8,19 +8,29 @@ interface CoverflowProps<Item> {
   items: Item[];
   renderItem: (item: Item, index: number, active: boolean) => React.ReactNode;
   /** Extra vertical breathing room for neighbouring cards */
-  cardWidth: number;
+  maxCardWidth: number;
   /** rotateY offset per neighbour */
   angle?: number;
 }
 
 /** Hand-rolled 3D coverflow: one card per swipe/drag, snap to card,
- *  neighbours rotated, scaled to 0.8 and blurred. Infinite loop. */
-export function Coverflow<Item>({ items, renderItem, cardWidth, angle = 32 }: CoverflowProps<Item>) {
+ *  neighbours rotated, scaled to 0.8 and blurred. Infinite loop.
+ *  Card width adapts to the viewport so it never overflows on phones. */
+export function Coverflow<Item>({ items, renderItem, maxCardWidth, angle = 32 }: CoverflowProps<Item>) {
   const n = items.length;
   const [active, setActive] = useState(0);
   const [offset, setOffset] = useState(0);
+  const [vw, setVw] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 390));
   const viewport = useRef<HTMLDivElement | null>(null);
   const wrap = n > 1;
+
+  useEffect(() => {
+    const onResize = () => setVw(window.innerWidth);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const cardWidth = Math.min(maxCardWidth, Math.round(vw * 0.72));
 
   const go = (dir: 1 | -1) => {
     if (!wrap) return;

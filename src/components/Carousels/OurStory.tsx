@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Coverflow } from './Coverflow';
+import { SectionHeading } from '../Decor/SectionHeading';
 import { storyPhotos } from '../../data/wedding';
 import { useApp } from '../../context/AppContext';
 
@@ -47,16 +48,13 @@ export function OurStory() {
   }, [photosLoaded, setPhotosLoaded]);
 
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden py-16">
-      <h2 className="text-center font-display text-3xl text-wine">Our Story</h2>
-      <p className="mt-2 text-center font-body text-xs uppercase tracking-widest2 text-wine/60">
-        Moments along the way
-      </p>
+    <section className="relative flex flex-col justify-center overflow-hidden bg-gradient-to-b from-transparent via-blush/50 to-transparent py-16">
+      <SectionHeading kicker="Our Journey" title="Our Story" subtitle="Moments along the way" />
 
       <div className="mt-8">
         <Coverflow
           items={storyPhotos}
-          cardWidth={250}
+          maxCardWidth={270}
           renderItem={(photo, i, isActive) => (
             <motion.article
               layoutId={isActive ? `photo-${i}` : undefined}
@@ -65,8 +63,8 @@ export function OurStory() {
               style={{ cursor: isActive ? 'zoom-in' : 'pointer' }}
             >
               <Photo src={photo.src} alt={photo.caption} />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-wine/85 to-transparent px-4 pb-3 pt-8">
-                <p className="font-display text-sm italic text-ivory">{photo.caption}</p>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-wine/85 via-wine/40 to-transparent px-4 pb-3 pt-10">
+                <p className="font-display text-[13px] italic text-ivory">{photo.caption}</p>
               </div>
             </motion.article>
           )}

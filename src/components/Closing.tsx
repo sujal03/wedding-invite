@@ -8,7 +8,14 @@ export function Closing() {
   return (
     <section className="paper-grain flex flex-col items-center justify-center px-6 pb-16 pt-20 text-center">
       <GaneshEmblem className="h-20 w-20 text-wine gold-sheen" />
-      <p className="mt-6 font-display text-2xl italic text-wine">We can't wait to celebrate with you</p>
+      <p className="mt-6 font-display text-[clamp(1.4rem,6vw,1.9rem)] italic leading-snug text-wine">
+        We can't wait to celebrate with you
+      </p>
+      <div className="mt-4 flex items-center gap-2" aria-hidden>
+        <span className="h-px w-10 bg-gradient-to-r from-transparent to-gold/70" />
+        <span className="text-gold">✦</span>
+        <span className="h-px w-10 bg-gradient-to-l from-transparent to-gold/70" />
+      </div>
       <p className="mt-4 font-body text-sm text-wine/70">
         {wedding.closing.line}{' '}
         <span className="font-semibold text-wine">
@@ -16,11 +23,10 @@ export function Closing() {
         </span>{' '}
         families
       </p>
-      <div className="mt-3 h-px w-24 bg-gold/60" />
       <button
         type="button"
         onClick={replay}
-        className="mt-8 min-h-[44px] rounded-full border border-gold/50 bg-white/70 px-6 py-2.5 font-body text-[10px] uppercase tracking-widest2 text-wine/70 active:scale-95"
+        className="btn-secondary mt-8 !text-[10px]"
       >
         ↺ Replay the opening
       </button>

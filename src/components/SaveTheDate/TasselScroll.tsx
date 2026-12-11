@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { GaneshEmblem, Rose } from '../Decor/Emblems';
+import { SectionHeading } from '../Decor/SectionHeading';
 import { HandIcon } from './TasselArt';
 import { wedding } from '../../data/wedding';
 import { downloadIcs } from '../../lib/ics';
@@ -73,15 +74,16 @@ export function TasselScroll() {
   };
 
   return (
-    <section className="paper-grain relative flex flex-col items-center justify-center overflow-hidden px-6 py-16 text-center">
-      <h2 className="font-display text-3xl text-wine">Save the Date</h2>
-      <p className="mt-2 font-body text-xs uppercase tracking-widest2 text-wine/60">
-        {revealed ? 'Mark your calendar' : 'Pull the tassel'}
-      </p>
+    <section className="paper-grain relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-transparent via-blush/40 to-transparent px-6 py-16 text-center">
+      <SectionHeading kicker="Mark the Moment" title="Save the Date" subtitle={revealed ? 'See you there!' : 'Pull the tassel to reveal'} />
 
       <div className="relative mt-10 w-full max-w-xs">
         {/* rod */}
-        <div className="mx-auto h-3 w-[110%] max-w-none -translate-x-[4.5%] rounded-full bg-gradient-to-b from-gold-light via-gold to-gold-dark shadow-card" />
+        <div className="relative mx-auto h-3 w-[112%] -translate-x-[5.4%]">
+          <div className="absolute inset-0 rounded-full bg-gradient-to-b from-gold-light via-gold to-gold-dark shadow-card" />
+          <div className="absolute -left-1 -top-0.5 h-4 w-4 rounded-full bg-gradient-to-br from-gold-light to-gold-dark shadow" />
+          <div className="absolute -right-1 -top-0.5 h-4 w-4 rounded-full bg-gradient-to-br from-gold-light to-gold-dark shadow" />
+        </div>
 
         {/* parchment */}
         <div className="relative mx-auto mt-3 w-full">
@@ -89,6 +91,8 @@ export function TasselScroll() {
             className="relative overflow-hidden rounded-md border border-gold/60 bg-[#fdf9f0] shadow-card transition-[height] duration-150"
             style={{ height: 96 + progress * 300 }}
           >
+            <div className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-[#e9dcbc] via-[#f6eeda] to-transparent" aria-hidden />
+            <div className="absolute inset-x-0 bottom-0 h-4 bg-gradient-to-t from-[#e9dcbc] via-[#f6eeda]/70 to-transparent" aria-hidden />
             <div className="absolute inset-0" style={{ opacity: progress < 0.15 ? 1 : 0, transition: 'opacity .3s' }}>
               <div className="mx-auto mt-4 h-3 w-3/4 rounded-full bg-gold/30" />
               <div className="mx-auto mt-3 h-3 w-2/3 rounded-full bg-gold/20" />
@@ -156,7 +160,7 @@ export function TasselScroll() {
                 startISO: wedding.muhuratISO,
               })
             }
-            className="min-h-[44px] rounded-full bg-wine px-6 py-3 font-body text-xs font-semibold uppercase tracking-widest2 text-ivory shadow-card transition active:scale-95"
+            className="btn-primary"
           >
             Add to Calendar
           </button>
@@ -198,14 +202,14 @@ export function Countdown({ targetISO }: { targetISO: string }) {
   ];
 
   return (
-    <div className="flex items-center gap-2 rounded-2xl border border-gold/40 bg-white/60 px-5 py-3 shadow-card">
+    <div className="flex items-center gap-2.5 rounded-2xl border border-gold/40 bg-white/70 px-5 py-3 shadow-card backdrop-blur-sm">
       {cells.map(([v, label], i) => (
-        <div key={label} className="flex items-baseline gap-2">
-          <div className="flex flex-col items-center">
-            <span className="font-display text-xl font-semibold text-wine">{v}</span>
-            <span className="font-body text-[9px] uppercase tracking-widest text-wine/50">{label}</span>
+        <div key={label} className="flex items-baseline gap-2.5">
+          <div className="flex min-w-[2.4ch] flex-col items-center">
+            <span className="font-display text-2xl font-semibold tabular-nums text-wine">{v}</span>
+            <span className="mt-0.5 font-body text-[8px] uppercase tracking-widest text-wine/50">{label}</span>
           </div>
-          {i < cells.length - 1 && <span className="text-gold">·</span>}
+          {i < cells.length - 1 && <span className="-mt-4 text-gold">·</span>}
         </div>
       ))}
     </div>

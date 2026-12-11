@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { wedding } from '../data/wedding';
 import { MapPin } from './Decor/Emblems';
+import { SectionHeading } from './Decor/SectionHeading';
 import { useReveal } from '../lib/hooks';
 
 /** Location — stylised map card with an animated gold route drawing itself
@@ -59,8 +60,7 @@ export function LocationSection() {
 
   return (
     <section className="flex flex-col items-center justify-center px-6 py-20">
-      <h2 className="font-display text-3xl text-wine">Location</h2>
-      <p className="mt-2 font-body text-xs uppercase tracking-widest2 text-wine/60">Find your way to us</p>
+      <SectionHeading kicker="How to Reach" title="Location" subtitle="Find your way to us" />
 
       <div ref={card} className="relative mt-8 w-full max-w-sm">
         <svg viewBox="0 0 320 220" className="w-full rounded-2xl border border-gold/40 bg-[#f6efe2] shadow-card">
@@ -105,7 +105,7 @@ export function LocationSection() {
             href={wedding.venue.mapsUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-wine px-6 py-3 font-body text-xs font-semibold uppercase tracking-widest2 text-ivory shadow-card active:scale-95"
+            className="btn-primary"
           >
             <MapPin className="h-4 w-4" />
             Get directions
@@ -113,7 +113,7 @@ export function LocationSection() {
           <button
             type="button"
             onClick={copyAddress}
-            className="flex min-h-[44px] items-center justify-center rounded-full border border-wine/40 bg-white/80 px-6 py-3 font-body text-xs font-semibold uppercase tracking-widest2 text-wine active:scale-95"
+            className="btn-secondary"
           >
             {copied ? 'Copied ✓' : 'Copy address'}
           </button>

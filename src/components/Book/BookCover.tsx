@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { GaneshEmblem, Rose } from '../Decor/Emblems';
+import { wedding } from '../../data/wedding';
 import { useApp } from '../../context/AppContext';
 
 /** The 3D velvet book. CSS 3D (`perspective` + `preserve-3d`) drives the
@@ -114,11 +115,14 @@ export function BookCover() {
             }}
           >
             <div className="velvet-noise absolute inset-0 rounded-r-md rounded-l-sm bg-wine">
+              <div className="absolute inset-0 rounded-r-md rounded-l-sm bg-gradient-to-r from-black/30 via-transparent to-black/10" />
               <div className="absolute inset-2 rounded-sm border border-gold/80" />
               <div className="absolute inset-3 rounded-sm border border-gold/30" />
-              <div className="flex h-full flex-col items-center justify-center gap-4">
-                <GaneshEmblem className="h-20 w-20 text-gold drop-shadow-[0_2px_6px_rgba(212,175,55,0.4)] gold-sheen" />
+              <div className="relative flex h-full flex-col items-center justify-center gap-3">
+                <p className="font-body text-[8px] uppercase tracking-widest2 text-gold/70">The Wedding Of</p>
+                <GaneshEmblem className="h-16 w-16 text-gold drop-shadow-[0_2px_6px_rgba(212,175,55,0.4)] gold-sheen md:h-20 md:w-20" />
                 <p className="gold-text font-display text-xl tracking-wide">Save the Date</p>
+                <p className="font-body text-[9px] uppercase tracking-widest text-gold/60">{wedding.date}</p>
               </div>
             </div>
             {/* cover thickness */}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { GaneshEmblem } from './Decor/Emblems';
-import { heroPhoto, storyPhotos } from '../data/wedding';
+import { heroPhoto, storyPhotos, wedding } from '../data/wedding';
 
 /** Full-screen loader: gold Ganesh emblem with a thin circular progress ring.
  *  Preloads fonts, photos and the song; only releases at 100%. */
@@ -89,6 +89,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
       <p className="mt-6 font-body text-xs uppercase tracking-widest2 text-wine/70">
         {progress < 100 ? `Loading ${progress}%` : 'Welcome'}
       </p>
+      <p className="mt-2 font-display text-sm italic text-wine/50">{wedding.date}</p>
     </div>
   );
 }
